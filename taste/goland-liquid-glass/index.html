@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste Canvas · GO.Land Frosted Liquid Glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --taste-ground: #F4F7F6;
+      --taste-ink: #16221F;
+      --taste-ink-soft: #465752;
+      --taste-emerald: #1F5B48;
+      --taste-mint: #6EB596;
+      --taste-amber: #F0AE62;
+      --taste-sky: #8AC4E0;
+      --taste-glass: rgba(255, 255, 255, 0.56);
+      --taste-glass-border: rgba(255, 255, 255, 0.85);
+      --taste-sans: "Sora", system-ui, sans-serif;
+      --taste-body: "Inter", system-ui, sans-serif;
+      --taste-mono: "JetBrains Mono", ui-monospace, monospace;
+      --taste-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  </style>
+  <script src="canvas.js" defer></script>
+</head>
+<body>
+  <!--
+    Feels:  Luminous daylight frosted glass over warm emerald, apricot, and sky mesh gradients with subtle analog grain.
+    Rules:  - Ground #F4F7F6 with drifting radial washes (#6EB596, #F0AE62, #8AC4E0) and 4.5% multiply grain overlay.
+            - Liquid glass uses rgba(255,255,255,0.56), blur(22px) saturate(190%), inset 1.5px bright top-left specular rim.
+            - Display Sora 700/800 at -0.035em; body Inter 15/24 at 400 on ink #16221F / #465752; mono for tabular data only.
+            - Radius 24–28px on glass cards, 9999px on pills; tactile press scale(0.97) at 150ms cubic-bezier(0.23,1,0.32,1).
+            - Motion runs transform/opacity/clip-path only; calm drifting gradient pauses under prefers-reduced-motion.
+    Swaps:  Open-license pairing for optical glass UI: Sora + Inter + JetBrains Mono.
+    Avoid:  Dark backgrounds, purple/neon gradients, flat opaque grey cards, eyebrow labels, emojis, pulsing dots.
+  -->
+
+  <template id="palette" data-name="Palette · Liquid Daylight Mesh" data-w="700" data-h="290">
+    <style>
+      :host { display: block; height: 100%; background: var(--taste-ground); padding: 24px; font-family: var(--taste-body); color: var(--taste-ink); }
+      .strip { display: flex; height: 92px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.9); box-shadow: 0 12px 30px -12px rgba(22,34,31,.15); }
+      .band { height: 100%; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 18px; margin-top: 20px; font-size: 13px; }
+      .item { display: flex; align-items: center; gap: 10px; }
+      .dot { width: 22px; height: 22px; border-radius: 7px; border: 1px solid rgba(22,34,31,.12); flex-shrink: 0; }
+      .meta strong { display: block; font-size: 12.5px; }
+      .meta span { font-family: var(--taste-mono); font-size: 11px; color: var(--taste-ink-soft); }
+    </style>
+    <div class="strip">
+      <div class="band" style="flex: 32; background: #F4F7F6"></div>
+      <div class="band" style="flex: 18; background: #8AC4E0"></div>
+      <div class="band" style="flex: 18; background: #6EB596"></div>
+      <div class="band" style="flex: 14; background: #F0AE62"></div>
+      <div class="band" style="flex: 10; background: #1F5B48"></div>
+      <div class="band" style="flex: 8; background: #16221F"></div>
+    </div>
+    <div class="grid">
+      <div class="item"><span class="dot" style="background:#F4F7F6"></span><div class="meta"><strong>Frost Ground</strong><span>#F4F7F6 · base</span></div></div>
+      <div class="item"><span class="dot" style="background:#8AC4E0"></span><div class="meta"><strong>Glacier Sky</strong><span>#8AC4E0 · mesh</span></div></div>
+      <div class="item"><span class="dot" style="background:#6EB596"></span><div class="meta"><strong>Dew Mint</strong><span>#6EB596 · mesh</span></div></div>
+      <div class="item"><span class="dot" style="background:#F0AE62"></span><div class="meta"><strong>Sunlit Amber</strong><span>#F0AE62 · mesh</span></div></div>
+      <div class="item"><span class="dot" style="background:#1F5B48"></span><div class="meta"><strong>Deep Emerald</strong><span>#1F5B48 · action</span></div></div>
+      <div class="item"><span class="dot" style="background:#16221F"></span><div class="meta"><strong>Obsidian Pine</strong><span>#16221F · ink</span></div></div>
+    </div>
+  </template>
+
+  <template id="fonts" data-name="Fonts · Sora & Inter" data-w="640" data-h="320">
+    <style>
+      :host { display: block; height: 100%; background: linear-gradient(135deg, #F4F7F6, #E7F2EE); padding: 28px; color: var(--taste-ink); }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+      .aa { font-size: 62px; line-height: 1; letter-spacing: -0.04em; margin-bottom: 12px; }
+      .display .aa { font-family: var(--taste-sans); font-weight: 700; color: var(--taste-emerald); }
+      .body .aa { font-family: var(--taste-body); font-weight: 500; }
+      .name { font-family: var(--taste-mono); font-size: 11px; color: var(--taste-ink-soft); margin-bottom: 8px; }
+      .alpha { font-size: 13.5px; color: var(--taste-ink-soft); line-height: 1.5; }
+    </style>
+    <div class="cols">
+      <div class="display">
+        <div class="aa">Aa</div>
+        <div class="name">Sora · 500–800</div>
+        <div class="alpha">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ 0123456789</div>
+      </div>
+      <div class="body">
+        <div class="aa">Aa</div>
+        <div class="name">Inter · 400–700</div>
+        <div class="alpha">abcdefghijklm<br>nopqrstuvwxyz 0123456789</div>
+      </div>
+    </div>
+  </template>
+
+  <template id="type-scale" data-name="Type scale · Glass Clarity" data-w="660" data-h="320">
+    <style>
+      :host { display: block; height: 100%; background: var(--taste-ground); padding: 26px; color: var(--taste-ink); }
+      .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(22,34,31,.09); }
+      .row:last-child { border-bottom: 0; }
+      .spec { font-family: var(--taste-mono); font-size: 10.5px; color: var(--taste-ink-soft); white-space: nowrap; }
+      .s1 { font-family: var(--taste-sans); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -0.035em; }
+      .s2 { font-family: var(--taste-sans); font-weight: 600; font-size: 25px; line-height: 1.1; letter-spacing: -0.025em; }
+      .s3 { font-family: var(--taste-body); font-weight: 500; font-size: 15px; color: var(--taste-ink-soft); }
+    </style>
+    <div class="row"><span class="s1">Refracted Daylight Play</span><span class="spec">Display · 700 · 40/40 · -0.035em</span></div>
+    <div class="row"><span class="s2">Four Worlds Beneath Glass</span><span class="spec">Section · 600 · 25/28 · -0.025em</span></div>
+    <div class="row"><span class="s3">Free-roam VR, saloon laser tag, sunlit maple bowling, and upstairs events.</span><span class="spec">Body · 500 · 15/23</span></div>
+  </template>
+
+  <template id="signature" data-name="Signature · Specular Liquid Glass & Grain" data-w="720" data-h="290">
+    <style>
+      :host {
+        display: grid; place-items: center; height: 100%; position: relative; overflow: hidden;
+        background:
+          radial-gradient(60% 80% at 18% 20%, rgba(110,181,150,.72), transparent 65%),
+          radial-gradient(55% 75% at 82% 24%, rgba(240,174,98,.68), transparent 62%),
+          radial-gradient(65% 85% at 55% 95%, rgba(138,196,224,.72), transparent 68%),
+          #F4F7F6;
+        font-family: var(--taste-sans);
+      }
+      .pane {
+        position: relative; width: 72%; padding: 28px 34px; border-radius: 28px;
+        background: rgba(255,255,255,.46);
+        border: 1px solid rgba(255,255,255,.88);
+        backdrop-filter: blur(22px) saturate(190%);
+        -webkit-backdrop-filter: blur(22px) saturate(190%);
+        box-shadow:
+          inset 1.5px 1.5px 0 rgba(255,255,255,.92),
+          inset -1px -1px 0 rgba(255,255,255,.42),
+          0 22px 50px -18px rgba(22,34,31,.22);
+        color: #16221F;
+        transition: transform 420ms var(--taste-ease);
+      }
+      :host(:hover) .pane { transform: translateY(-4px); }
+      @media (prefers-reduced-motion: reduce) { .pane { transition: none; transform: none !important; } }
+      h2 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -0.04em; }
+      p { margin: 8px 0 0; font-family: var(--taste-body); font-size: 14.5px; color: #31423D; }
+    </style>
+    <div class="pane">
+      <h2>GO.Land</h2>
+      <p>Frosted daylight glass over emerald, amber, and glacier mesh light.</p>
+    </div>
+  </template>
+
+  <template id="application" data-name="Application · Glass Session Pill" data-w="520" data-h="220">
+    <style>
+      :host {
+        display: grid; place-items: center; height: 100%; padding: 22px;
+        background: radial-gradient(circle at 20% 20%, rgba(110,181,150,.4), transparent 60%), radial-gradient(circle at 80% 80%, rgba(240,174,98,.38), transparent 60%), #F4F7F6;
+        font-family: var(--taste-body);
+      }
+      .card {
+        width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 20px 24px; border-radius: 24px;
+        background: rgba(255,255,255,.58); border: 1px solid rgba(255,255,255,.88);
+        backdrop-filter: blur(20px) saturate(185%);
+        box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,.9), 0 18px 36px -14px rgba(22,34,31,.16);
+      }
+      strong { font-family: var(--taste-sans); font-size: 19px; color: #16221F; display: block; }
+      span { font-size: 13px; color: #465752; }
+      .price { font-family: var(--taste-sans); font-size: 28px; font-weight: 700; color: #1F5B48; font-variant-numeric: tabular-nums; }
+    </style>
+    <div class="card">
+      <div><strong>All-Access Glass Pass</strong><span>VR Arena, Saloon Tag, and 1 hr Bowling</span></div>
+      <div class="price">$38</div>
+    </div>
+  </template>
+</body>
+</html>
